@@ -1,0 +1,23 @@
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Streamlit
+.streamlit/
+
+# Hệ điều hành rác
+.DS_Store
+Thumbs.db
+
+# File tạm sinh ra khi tạo cẩm nang
+Huong_Dan_Du_An.html
+generate_guide.py
