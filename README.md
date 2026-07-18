@@ -20,7 +20,9 @@ Trợ lý AI phân tích dữ liệu bằng ngôn ngữ tự nhiên (Tiếng Vi�
    cd text-to-sql-assistant
 
 2. Cài đặt thư viện:
+   ```bash
     pip install -r requirements.txt
 
 3. Chạy ứng dụng:
+   ```bash
     streamlit run app.py
