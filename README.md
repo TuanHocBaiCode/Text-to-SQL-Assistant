@@ -16,7 +16,7 @@ Trợ lý AI phân tích dữ liệu bằng ngôn ngữ tự nhiên (Tiếng Vi�
 
 1. Clone dự án:
    ```bash
-   git clone <dán_link_github_của_bạn_vào_đây>
+   git clone <https://github.com/TuanHocBaiCode/Text-to-SQL-Assistant>
    cd text-to-sql-assistant
 
 2. Cài đặt thư viện:
