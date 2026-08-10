@@ -8,31 +8,37 @@ sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 from src.db_utils import get_db_schema
 from src.ai_engine import execute_query_with_retry
 
-st.set_page_config(page_title="Text-to-SQL Assistant", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Text-to-SQL Assistant", page_icon="", layout="wide")
 
 st.title("Enterprise Text-to-SQL Insight Assistant")
 st.markdown("---")
 
-db_path = "data/Chinook.db"
+with st.sidebar:
+    st.header("Kết Nối Cơ Sở Dữ Liệu")
+    db_option = st.radio("Chọn nguồn dữ liệu:", ["Cơ sở dữ liệu mẫu (Chinook.db)", "Tải lên file SQLite riêng (.db)"])
+    
+    db_path = "data/Chinook.db"
+    
+    if db_option == "Tải lên file SQLite riêng (.db)":
+        uploaded_file = st.file_uploader("Kéo thả file .db hoặc .sqlite vào đây", type=["db", "sqlite", "sqlite3"])
+        if uploaded_file is not None:
+            # Lưu file tải lên vào thư mục temp
+            os.makedirs("data/uploaded", exist_ok=True)
+            db_path = os.path.join("data/uploaded", uploaded_file.name)
+            with open(db_path, "wb") as f:
+                f.write(uploaded_file.getbuffer())
+            st.success(f" Đã kết nối: `{uploaded_file.name}`")
+        else:
+            st.warning(" Vui lòng tải lên file cơ sở dữ liệu để tiếp tục.")
+            db_path = None
 
-if not os.path.exists(db_path):
-    st.error("Không tìm thấy file cơ sở dữ liệu `Chinook.db` trong thư mục `data/`!")
-    st.info(
-        " Hướng dẫn nhanh:\n"
-        "1. Tải cơ sở dữ liệu mẫu Chinook từ link: https://github.com/lerocha/chinook-database/raw/master/ChinookDatabase/DataSources/Chinook_Sqlite.sqlite\n"
-        "2. Lưu file vào thư mục `data/` và đổi tên thành `Chinook.db`."
-    )
-else:
+if db_path and os.path.exists(db_path):
     schema = get_db_schema(db_path)
     
     with st.sidebar:
-        st.header("Cấu Hình Hệ Thống")
-        st.success("Core Model: `qwen2.5-coder:3b`")
-        st.info(" Cổng kết nối: `Ollama Local (11434)`")
-        st.markdown("---")
-        with st.expander(" Xem cấu trúc Database chi tiết (Schema)"):
+        with st.expander(" Xem Schema của Database hiện tại"):
             st.text(schema)
-            
+
     if "messages" not in st.session_state:
         st.session_state.messages = []
         
